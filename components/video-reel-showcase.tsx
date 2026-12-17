@@ -291,7 +291,7 @@ export function VideoReelShowcase({
                   muted
                   loop
                   playsInline
-                  preload="auto"
+                  preload={index < 3 ? 'auto' : 'metadata'}
                   aria-label={video.ariaLabel}
                   aria-describedby={descId}
                   onCanPlay={(event) => {

@@ -35,7 +35,14 @@ export function Header() {
   return (
     <header className="site-header">
       <Link href="/" className="brand" aria-label="Saniya Designs home">
-        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-12-17%20at%2011.24.37%20AM-iTBAjNrRMYtcpDeqSpewQFYAsFLvKC.jpeg" alt="" />
+        <img
+          src="/icon.png"
+          alt=""
+          width={54}
+          height={54}
+          decoding="async"
+          fetchPriority="high"
+        />
         <span className="brand-caption">Saniya<br />Designs</span>
       </Link>
       <nav className="desktop-nav" aria-label="Main navigation">

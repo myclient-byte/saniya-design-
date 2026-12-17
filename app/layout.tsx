@@ -1,14 +1,23 @@
-import { Analytics } from '@vercel/analytics/next'
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
-const editorial = Cormorant_Garamond({ subsets: ['latin'], variable: '--font-editorial', weight: ['400', '500', '600'] })
-const sans = DM_Sans({ subsets: ['latin'], variable: '--font-body' })
+const editorial = Cormorant_Garamond({
+  subsets: ['latin'],
+  variable: '--font-editorial',
+  weight: ['400', '500', '600'],
+  display: 'swap',
+})
+const sans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-body',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: "Saniya's Design | Fashion & Tailoring Studio",
-  description: "Custom tailoring, embroidery, Aari work and occasion wear at Saniya's Design in SN Palayam, Coimbatore.",
+  description:
+    "Custom tailoring, embroidery, Aari work and occasion wear at Saniya's Design in SN Palayam, Coimbatore.",
   icons: {
     icon: [
       { url: '/icon.png', type: 'image/png', sizes: '256x256' },
@@ -25,6 +34,7 @@ export const viewport: Viewport = {
   themeColor: '#f3ced8',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -32,7 +42,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className="bg-background">
       <body className={`${editorial.variable} ${sans.variable} antialiased`}>
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )
